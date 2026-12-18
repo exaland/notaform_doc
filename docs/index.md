@@ -8,7 +8,5 @@ La reconnaissance d’un PDF peut comporter des erreurs : contrôlez le résulta
 :maxdepth: 2
 
 utilisation
-publication
-INSTALLER
 LICENSING
 ```

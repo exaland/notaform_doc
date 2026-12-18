@@ -11,9 +11,6 @@ Python séparée n’est nécessaire. Les plugins sont installés dans
 `/Library/Audio/Plug-Ins/Components/` (AU) et
 `/Library/Audio/Plug-Ins/VST3/` (VST3).
 
-Si vous utilisiez une version de développement, déplacez ses copies de Notaform
-hors de `~/Library/Audio/Plug-Ins/` pour éviter les doublons.
-
 L’archive Windows actuelle contient les binaires mais pas le moteur de
 reconnaissance adapté : la conversion sous Windows n’est pas encore prête.
 
@@ -76,35 +73,3 @@ lecture synchronisée au transport n’est intégrée.
 | Le trousseau refuse l’accès | Ressaisissez la clé dans le plugin. |
 | Le MIDI reste silencieux | Affectez un instrument logiciel à la piste MIDI importée. |
 | Notes ou rythmes incorrects | Corrigez la partition reconnue ou le MIDI. Si vous disposez du MusicXML original, importez-le directement. |
-
-## Utiliser le dossier de développement
-
-Depuis la racine du dépôt, préparez l’environnement :
-
-```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
-
-Pour l’interface web locale, ouvrez `Ouvrir interface.command`, ou lancez :
-
-```sh
-PYTHONPATH=src .venv/bin/python -m pdf_midi.interface
-```
-
-L’interface est accessible à `http://127.0.0.1:8765`.
-Pour convertir en ligne de commande :
-
-```sh
-PYTHONPATH=src .venv/bin/python -m pdf_midi partition.mxl -o output/partition.mid
-PYTHONPATH=src .venv/bin/python -m pdf_midi partition.pdf -o output/partition.mid
-```
-
-La conversion PDF nécessite Audiveris et Java. Audiveris est recherché notamment
- dans `/Applications/Audiveris.app`, `~/Applications/Audiveris.app`, le `PATH`
-ou `AUDIVERIS_PATH`. Vous pouvez préciser son exécutable avec
-`--audiveris /chemin/vers/audiveris`.
-
-Choisissez un nouveau nom de sortie à chaque conversion : un fichier existant
-n’est pas écrasé. Si le PDF produit plusieurs MusicXML, convertissez chaque
-mouvement séparément depuis le dossier intermédiaire indiqué dans le terminal.
