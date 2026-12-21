@@ -11,6 +11,7 @@ Python séparée n’est nécessaire. Les plugins sont installés dans
 `/Library/Audio/Plug-Ins/Components/` (AU) et
 `/Library/Audio/Plug-Ins/VST3/` (VST3).
 
+
 L’archive Windows actuelle contient les binaires mais pas le moteur de
 reconnaissance adapté : la conversion sous Windows n’est pas encore prête.
 
@@ -62,6 +63,18 @@ plugin l’annule.
 transpositions. La séparation des pistes dépend des parties reconnues ; les deux
 portées d’un piano peuvent devenir deux parties. Aucune préécoute sonore ni
 lecture synchronisée au transport n’est intégrée.
+
+## Symboles d’accords et PDF scannés
+
+- **Symboles d’accords** (Bm7, Gmaj7, D/F#…) : lorsque le MusicXML les contient
+  (ou en texte lisible comme accord), Notaform crée une piste séparée
+  **Accompagnement** : basse (fondamentale ou basse de l’accord barré) et
+  accord plaqué, tenu jusqu’à l’accord suivant. L’option `--no-chords` la
+  désactive. La reconnaissance optique des symboles depuis un PDF reste non
+  garantie : vérifiez-les dans MusicXML.
+- **PDF scannés** : détectés automatiquement, les pages sont normalisées
+  (300 dpi, niveaux de gris) avant reconnaissance (`--scan on|off|auto`). Le
+  résultat dépend de la qualité du scan et doit être relu.
 
 ## Résoudre les problèmes courants
 
